@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI性格診断｜曲ダウンロード</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: linear-gradient(160deg, #fff5f7 0%, #ffeef3 55%, #ffe3ec 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    color: #5b3a44;
+  }
+  .card {
+    background: #fffafa;
+    border: 2px solid #ffd3e0;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(255, 150, 180, 0.25);
+    padding: 32px 24px 28px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+  .note { font-size: 28px; margin-bottom: 8px; }
+  h1 { font-size: 22px; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #a06a7c; margin-bottom: 24px; }
+  #playBtn {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(145deg, #ff8fab, #ff6b95);
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 107, 149, 0.45);
+    margin-bottom: 18px;
+  }
+  #playBtn:active { transform: scale(0.96); }
+  input[type="range"] { width: 100%; accent-color: #ff6b95; margin-bottom: 8px; }
+  .times { display: flex; justify-content: space-between; font-size: 12px; color: #a06a7c; margin-bottom: 24px; }
+  a.download {
+    display: block;
+    background: linear-gradient(145deg, #ff8fab, #ff6b95);
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 15px 0;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(255, 107, 149, 0.4);
+  }
+  a.download:active { transform: scale(0.98); }
+  .hint { font-size: 12px; color: #a06a7c; margin-top: 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="note">🎵</div>
+    <h1>AI性格診断</h1>
+    <p class="sub">その場で聴くか、保存して聴いてね</p>
+
+    <audio id="player" src="song.mp3" preload="metadata"></audio>
+    <button id="playBtn" aria-label="再生">▶</button>
+    <input type="range" id="seek" value="0" step="0.1" min="0" max="100">
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:52</span></div>
+
+    <a class="download" href="song.mp3" download="AI性格診断.mp3">⬇ ダウンロード</a>
+    <p class="hint">ボタンで保存できない時は、ボタンを長押しして<br>「リンクをダウンロード」を選んでね</p>
+  </div>
+
+<script>
+  const audio = document.getElementById('player');
+  const playBtn = document.getElementById('playBtn');
+  const seek = document.getElementById('seek');
+  const cur = document.getElementById('cur');
+  const dur = document.getElementById('dur');
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  audio.addEventListener('loadedmetadata', () => { dur.textContent = fmt(audio.duration); });
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) { audio.play(); playBtn.textContent = '⏸'; }
+    else { audio.pause(); playBtn.textContent = '▶'; }
+  });
+  audio.addEventListener('ended', () => { playBtn.textContent = '▶'; });
+  audio.addEventListener('timeupdate', () => {
+    cur.textContent = fmt(audio.currentTime);
+    if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+  });
+  seek.addEventListener('input', () => {
+    if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+  });
+</script>
+</body>
+</html>
